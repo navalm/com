@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Follow the system light/dark preference. Also themes scrollbars and native UI. */
+:root {
+	color-scheme: light dark;
+}
+
+/* In dark mode, paint the whole viewport (the html gutters outside the centered
+   max-w column) the same dark grey as the body, so the entire page is uniform. */
+@media (prefers-color-scheme: dark) {
+	html {
+		background-color: theme('colors.zinc.900');
+	}
+}
+
+@layer base {
+	/* Default styles for mdsvex */
+	h1 {
+		@apply text-2xl font-bold;
+	}
+	h2 {
+		@apply text-xl font-bold;
+	}
+	ol {
+		@apply list-decimal pl-4;
+	}
+	ul {
+		@apply list-disc pl-4;
+	}
+}
