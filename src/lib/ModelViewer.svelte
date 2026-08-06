@@ -4,7 +4,7 @@
 	export let src;
 	export let alt = '3D model';
 	export let poster = undefined;
-  export let envImg = undefined;
+	export let envImg = undefined;
 
 	// @google/model-viewer registers the <model-viewer> custom element and touches
 	// window/customElements at import time, so it can't run during prerender. The
@@ -24,7 +24,7 @@
 	{src}
 	{alt}
 	{poster}
-  environment-image={envImg}
+	environment-image={envImg}
 	camera-controls
 	auto-rotate
 	ar
