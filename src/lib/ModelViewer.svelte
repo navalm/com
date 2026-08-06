@@ -4,6 +4,7 @@
 	export let src;
 	export let alt = '3D model';
 	export let poster = undefined;
+  export let envImg = undefined;
 
 	// @google/model-viewer registers the <model-viewer> custom element and touches
 	// window/customElements at import time, so it can't run during prerender. The
@@ -23,11 +24,12 @@
 	{src}
 	{alt}
 	{poster}
+  environment-image={envImg}
 	camera-controls
 	auto-rotate
 	ar
 	shadow-intensity="1"
-	class="my-4 block h-[420px] w-full rounded-md bg-zinc-100 dark:bg-zinc-800"
+	class="my-4 block h-[420px] w-full rounded-md"
 >
 	{#if !loaded}
 		<span slot="poster" class="grid h-full place-items-center font-mono text-xs opacity-50">

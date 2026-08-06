@@ -34,12 +34,14 @@ auto-rotating 3D viewer with sensible defaults (lighting, shadows, even AR on
 supported phones). Because it's a plain element and not a React component, it drops
 into React, Svelte, or nothing-but-HTML the exact same way.
 
-Here it is running right now, pointed at the Astronaut model from model-viewer's own
+Here it is running right now, pointed at the NeilArmstrong model from model-viewer's own
 demo assets — drag to orbit, scroll to zoom:
 
 <ModelViewer
-	src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
-	alt="A 3D model of an astronaut"
+	src="https://modelviewer.dev/shared-assets/models/NeilArmstrong.glb"
+  envImg="https://modelviewer.dev/shared-assets/environments/moon_1k.hdr"
+  poster="https://modelviewer.dev/shared-assets/models/NeilArmstrong.webp"
+	alt="Neil Armstrong's Spacesuit"
 />
 
 That's the whole thing — one element, one `src`.
@@ -50,8 +52,10 @@ Stripped to essentials, the element above is just:
 
 ```html
 <model-viewer
-  src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
-  alt="A 3D model of an astronaut"
+  src="https://modelviewer.dev/shared-assets/models/NeilArmstrong.glb"
+  poster="https://modelviewer.dev/shared-assets/models/NeilArmstrong.webp"
+  environment-image="https://modelviewer.dev/shared-assets/environments/moon_1k.hdr"
+  alt="Neil Armstrong's Spacesuit"
   camera-controls
   auto-rotate
   ar
