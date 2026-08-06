@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/stores';
 	import { SITE_URL, SITE_TITLE } from '$lib/config';
+	import { copyCode } from '$lib/copyCode';
 	import type { PageData } from './$types';
 
 	export let data: PageData;
@@ -37,11 +38,20 @@
 </svelte:head>
 <main class="pt-3">
 	<h1>{data.meta.title}</h1>
-	<span class="flex text-xs opacity-50 font-mono gap-3 my-3">
+	<span class="flex items-start text-xs opacity-50 font-mono gap-3 my-3">
 		<span>@navalm</span>
 		<span>{data.meta.date}</span>
-		<span class="grow">tags: {data.meta.tags.join(',')}</span>
+		<span class="grow flex flex-wrap gap-x-2 gap-y-1">
+			<span>tags:</span>
+			{#each data.meta.tags as tag}
+				<a href={`/tags?tag=${encodeURIComponent(tag)}`} class="hover:underline">{tag}</a>
+			{/each}
+		</span>
 		<span>views: {views ?? '—'}</span>
 	</span>
-	<svelte:component this={data.component} />
+	{#key $page.params.slug}
+		<div class="post-body" use:copyCode>
+			<svelte:component this={data.component} />
+		</div>
+	{/key}
 </main>

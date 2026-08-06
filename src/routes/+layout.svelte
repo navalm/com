@@ -11,6 +11,7 @@
 	<nav class="flex justify-between items-center">
 		<a href="/"><h1 class="font-bold md:text-xl">Naval Monga</h1></a>
 		<span class="flex gap-3 font-mono text-sm">
+			<a href="/tags">Tags</a>
 			<a href="/about">About</a>
 			<a href="https://github.com/navalm" target="_blank">GitHub</a>
 		</span>
